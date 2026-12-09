@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-fx="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>s257</title>
+<style>
+:root{--bg:#0b0710;--muted:#a78bba}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:#f3e8ff;font-family:system-ui,sans-serif;overflow:hidden;user-select:none}
+#bg{position:fixed;inset:0;background:linear-gradient(rgba(9,6,14,.5),rgba(9,6,14,.8)),url(bg.gif) center/cover no-repeat,var(--bg)}
+[data-fx=lite] #bg{background:radial-gradient(90% 70% at 70% 20%,rgba(126,34,206,.45),transparent 60%),radial-gradient(70% 60% at 20% 90%,rgba(150,20,45,.35),transparent 60%),var(--bg)}
+[data-fx=off] #bg{background:var(--bg)}
+#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+[data-fx=lite] #sparks,[data-fx=off] #sparks{display:none}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.dp{width:min(52vw,210px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid rgba(220,38,38,.7);box-shadow:0 0 36px rgba(220,38,38,.45),0 0 80px rgba(147,51,234,.4)}
+[data-fx=full] .dp{animation:pulse 4.5s ease-in-out infinite}
+.dp img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(220,38,38,.4),0 0 70px rgba(147,51,234,.35);transform:scale(1)}50%{box-shadow:0 0 50px rgba(220,38,38,.6),0 0 110px rgba(147,51,234,.55);transform:scale(1.03)}}
+h1{margin:16px 0 4px;font-size:32px;letter-spacing:.14em;text-shadow:0 0 24px rgba(168,85,247,.7)}
+p{margin:0 0 22px;color:var(--muted);font-size:13px}
+.cards{display:flex;flex-direction:column;gap:10px;width:min(80vw,280px)}
+button{font:inherit;color:inherit;padding:13px 18px;border-radius:14px;font-weight:650;background:rgba(20,10,30,.7);border:1px solid rgba(168,85,247,.4);backdrop-filter:blur(8px)}
+button:active{background:rgba(126,34,206,.45)}
+small{display:block;margin-top:20px;color:#8b6fa0;font-size:11.5px;max-width:300px}
+@media (prefers-reduced-motion:reduce){.dp{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div><canvas id="sparks"></canvas>
+<main>
+  <div class="dp"><img src="dp.png" alt="s257"></div>
+  <h1>s257</h1>
+  <p>Mic boost · voice preset · music mixing</p>
+  <div class="cards">
+    <button onclick="Home.open('discord')">Discord</button>
+    <button onclick="Home.open('whatsapp')">WhatsApp</button>
+    <button onclick="Home.open('instagram')">Instagram</button>
+  </div>
+  <small>Open a service, then tap the floating <b>s257</b> button inside it to open the controls.</small>
+</main>
+<script>
+function setFx(m){document.documentElement.setAttribute('data-fx',m)}
+const cv=document.getElementById('sparks'),ctx=cv.getContext('2d');let W,H;const P=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',size);size();
+for(let i=0;i<34;i++)P.push({x:Math.random()*1000,y:Math.random()*1600,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,a:Math.random()*6.28,red:Math.random()<.3});
+let last=performance.now();
+(function tick(now){const dt=Math.min(Math.max((now-last)/16.667,0),4);last=now;if(document.documentElement.getAttribute('data-fx')==='full'&&!document.hidden){ctx.clearRect(0,0,W,H);
+for(const p of P){p.y-=p.v*dt;p.a+=.02*dt;p.x+=Math.sin(p.a)*.3*dt;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+ctx.beginPath();ctx.arc(p.x%W,p.y,p.r,0,6.283);ctx.fillStyle=p.red?'rgba(248,113,113,.7)':'rgba(216,180,254,.7)';ctx.fill()}}
+requestAnimationFrame(tick)})(last);
+</script>
+</body>
+</html>

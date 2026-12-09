@@ -1,0 +1,7 @@
+s257 v4.8 - ALL FIXED (one zip)
+
+Upload everything to the repo top level, replacing existing files.
+Workflow file = .github/workflows/android.yml (same name as the template, so it REPLACES it).
+If .github does not upload: open your repo -> .github/workflows/android.yml -> pencil icon ->
+select all, delete, paste the text from COPY-THIS-android.yml.txt -> Commit.
+Then Actions -> latest run -> Artifacts -> s257-android-apk -> app-debug.apk
